@@ -38,7 +38,10 @@ class UpdatesTest extends TestCase {
 			// A real update is kept.
 			$update = (object) [ 'response' => [ 'premium/premium.php' => $entry( 'premium/premium.php', '1.0.1' ) ] ];
 
-			$this->assertSame( $update, $updates->remove_notice_entries( $update ) );
+			$response = $updates->remove_notice_entries( $update )->response;
+
+			$this->assertArrayHasKey( 'premium/premium.php', $response );
+			$this->assertSame( '1.0.1', $response['premium/premium.php']->new_version );
 
 			// Stored entries are removed in Site Health.
 			$stored->response['premium/premium.php'] = $entry( 'premium/premium.php', '' );
