@@ -51,6 +51,7 @@ class Updates {
 		add_filter( 'wp_get_update_data', [ $this, 'maybe_add_update_count' ], 10, 1 );
 		add_filter( 'site_transient_update_plugins', [ $this, 'maybe_add_to_update_list' ] );
 		add_filter( 'site_transient_update_plugins', [ $this, 'force_update' ], PHP_INT_MAX );
+		add_filter( 'pre_set_site_transient_update_plugins', [ $this, 'remove_notice_entries' ] );
 	}
 
 	/**
@@ -293,11 +294,17 @@ class Updates {
 		global $pagenow;
 
 		/**
-		 * Don't do anything on the Dashboard > Updates page, or in Site Health (incl. its scheduled check), which would
-		 * report these entries without a new version as critical updates.
+		 * Don't do anything on the Dashboard > Updates page.
 		 */
-		if ( $pagenow === 'update-core.php' || $pagenow === 'site-health.php' || doing_action( 'wp_site_health_scheduled_check' ) ) {
+		if ( $pagenow === 'update-core.php' ) {
 			return $transient;
+		}
+
+		/**
+		 * Site Health (incl. its scheduled check) would report these entries without a new version as critical updates.
+		 */
+		if ( $pagenow === 'site-health.php' || doing_action( 'wp_site_health_scheduled_check' ) ) {
+			return $this->remove_notice_entries( $transient );
 		}
 
 		if ( $transient === false ) {
@@ -327,6 +334,30 @@ class Updates {
 					'plugin'      => $plugin_file,
 					'new_version' => '',
 				];
+			}
+		}
+
+		return $transient;
+	}
+
+	/**
+	 * Removes the entries without a new version, which are only added to show a notice on the Plugins screen. This
+	 * also keeps them out of the database, because wp_update_plugins() saves the transient as it's read.
+	 *
+	 * @param mixed $transient
+	 *
+	 * @return mixed
+	 */
+	public function remove_notice_entries( $transient ) {
+		if ( ! is_object( $transient ) || empty( $transient->response ) || ! is_array( $transient->response ) ) {
+			return $transient;
+		}
+
+		foreach ( $this->premium_plugins as $plugin ) {
+			$basename = $plugin[ 'basename' ];
+
+			if ( isset( $transient->response[ $basename ] ) && is_object( $transient->response[ $basename ] ) && empty( $transient->response[ $basename ]->new_version ) ) {
+				unset( $transient->response[ $basename ] );
 			}
 		}
 
