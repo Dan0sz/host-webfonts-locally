@@ -11,7 +11,7 @@ use OMGF\Tests\TestCase;
 class UpdatesTest extends TestCase {
 	/**
 	 * Entries without a new version are only for the notice on the Plugins screen. They're never saved, and Site
-	 * Health doesn't see them, even if an older version saved them.
+	 * Health and the Updates page don't see them, even if an older version saved them.
 	 *
 	 * @see Updates::remove_notice_entries()
 	 * @see Updates::maybe_add_to_update_list()
@@ -43,6 +43,12 @@ class UpdatesTest extends TestCase {
 			// Stored entries are removed in Site Health.
 			$stored->response['premium/premium.php'] = $entry( 'premium/premium.php', '' );
 			$pagenow                                 = 'site-health.php';
+
+			$this->assertArrayNotHasKey( 'premium/premium.php', $updates->maybe_add_to_update_list( $stored )->response );
+
+			// And on the Dashboard > Updates page.
+			$stored->response['premium/premium.php'] = $entry( 'premium/premium.php', '' );
+			$pagenow                                 = 'update-core.php';
 
 			$this->assertArrayNotHasKey( 'premium/premium.php', $updates->maybe_add_to_update_list( $stored )->response );
 			$this->assertFalse( $updates->remove_notice_entries( false ) );

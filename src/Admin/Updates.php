@@ -294,16 +294,10 @@ class Updates {
 		global $pagenow;
 
 		/**
-		 * Don't do anything on the Dashboard > Updates page.
+		 * The Dashboard > Updates page would list these entries without a new version as updates, and Site Health (incl.
+		 * its scheduled check) would report them as critical.
 		 */
-		if ( $pagenow === 'update-core.php' ) {
-			return $transient;
-		}
-
-		/**
-		 * Site Health (incl. its scheduled check) would report these entries without a new version as critical updates.
-		 */
-		if ( $pagenow === 'site-health.php' || doing_action( 'wp_site_health_scheduled_check' ) ) {
+		if ( $pagenow === 'update-core.php' || $pagenow === 'site-health.php' || doing_action( 'wp_site_health_scheduled_check' ) ) {
 			return $this->remove_notice_entries( $transient );
 		}
 
