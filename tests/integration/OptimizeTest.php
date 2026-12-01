@@ -358,6 +358,36 @@ class OptimizeTest extends TestCase {
 	}
 
 	/**
+	 * A family the Google Fonts API doesn't know (HTTP 400) isn't reported. Other hosts' 400s are.
+	 *
+	 * @see \OMGF\Optimize::process()
+	 * @return void
+	 */
+	public function testProcessDoesntNotifyWhenGoogleDoesntKnowTheFamily() {
+		$google = 'https://fonts.googleapis.com/css?family=zapfino:400';
+		$other  = 'https://daan.dev/tests/bad-request.css';
+		$mock   = function ( $pre, $args, $request_url ) use ( $google, $other ) {
+			return in_array( $request_url, [ $google, $other ], true ) ? [ 'body' => 'Bad Request', 'response' => [ 'code' => 400 ] ] : $pre;
+		};
+
+		add_filter( 'pre_http_request', $mock, 11, 3 );
+		delete_transient( Notice::OMGF_ADMIN_NOTICE_TRANSIENT );
+
+		try {
+			$this->assertSame( '', ( new Optimize( $google, 'test-unknown-family', 'test-unknown-family', 'object' ) )->process() );
+			$this->assertSame( '', Notice::get_notice( Optimize::FETCH_FAILED_NOTICE, 'error' ) );
+
+			( new Optimize( $other, 'test-bad-request', 'test-bad-request', 'object' ) )->process();
+
+			$this->assertSame( "OMGF couldn't fetch 1 stylesheet:<br/>{$other}: HTTP 400", Notice::get_notice( Optimize::FETCH_FAILED_NOTICE, 'error' ) );
+		} finally {
+			remove_filter( 'pre_http_request', $mock, 11 );
+			delete_transient( Notice::OMGF_ADMIN_NOTICE_TRANSIENT );
+			delete_transient( Optimize::FETCH_FAILURES_TRANSIENT );
+		}
+	}
+
+	/**
 	 * Don't Load also works for @font-face statements without a comment, and keeps the other statements.
 	 *
 	 * @see \OMGF\Optimize::process()
