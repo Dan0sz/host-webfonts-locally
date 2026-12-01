@@ -369,6 +369,17 @@ class Optimize {
 
 		$code = wp_remote_retrieve_response_code( $response );
 
+		/**
+		 * The Google Fonts API returns a 400 for a family it doesn't know. OMGF Pro asks for every family it finds
+		 * in locally hosted @font-face statements, e.g. fonts uploaded to the Font Library, and then uses the site's
+		 * own statements instead, so that's not an error.
+		 */
+		if ( $code === 400 && wp_parse_url( $url, PHP_URL_HOST ) === 'fonts.googleapis.com' ) {
+			OMGF::debug( 'Google Fonts API doesn\'t know this font family: ' . $url );
+
+			return '';
+		}
+
 		if ( $code !== 200 ) {
 			$this->set_fetch_failed_notice( $url, 'HTTP ' . $code );
 
