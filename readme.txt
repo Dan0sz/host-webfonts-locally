@@ -2,7 +2,7 @@
 Contributors: DaanvandenBergh
 Tags: google, fonts, gdpr, dsgvo, cache
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 6.5.1
 Requires PHP: 7.3
 License: GPLv2 or later
@@ -92,6 +92,7 @@ For the FAQ, [click here](https://daan.dev/docs/omgf-pro-faq/).
 * Fixed: the admin bar status could cause a critical error.
 * Fixed: Site Health listed premium add-ons as plugins waiting to be updated.
 * Improved: an error is shown when a stylesheet can't be fetched or saved.
+* Tested with WP 7.2.
 
 = 6.5.1 =
 * Fixed: updating from an older version caused a critical error.
