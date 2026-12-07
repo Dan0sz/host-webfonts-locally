@@ -98,25 +98,24 @@ class ProcessTest extends TestCase {
 			$output = ob_get_clean();
 
 			// wp_kses() may change attribute order and quotes, so the attributes are checked one by one.
-			$processor = new \WP_HTML_Tag_Processor( $output );
-			$links     = 0;
+			$document = new \DOMDocument();
+			$document->loadHTML( $output, LIBXML_NOERROR );
+			$links = $document->getElementsByTagName( 'link' );
 
-			while ( $processor->next_tag( 'link' ) ) {
-				$links++;
+			$this->assertGreaterThan( 0, $links->length );
 
-				$this->assertMatchesRegularExpression( '~^omgf-preload-\d+$~', $processor->get_attribute( 'id' ) );
-				$this->assertSame( 'preload', $processor->get_attribute( 'rel' ) );
+			foreach ( $links as $link ) {
+				$this->assertMatchesRegularExpression( '~^omgf-preload-\d+$~', $link->getAttribute( 'id' ) );
+				$this->assertSame( 'preload', $link->getAttribute( 'rel' ) );
 				// Usually the "ver" param contains a timestamp, but that's not really relevant to test here.
 				$this->assertMatchesRegularExpression(
 					'~^/wp-content/uploads/omgf/astra-google-fonts-mod-jdm02/jost-normal-latin-.*?\.woff2\?ver=~',
-					$processor->get_attribute( 'href' )
+					$link->getAttribute( 'href' )
 				);
-				$this->assertSame( 'font', $processor->get_attribute( 'as' ) );
-				$this->assertSame( 'font/woff2', $processor->get_attribute( 'type' ) );
-				$this->assertTrue( $processor->get_attribute( 'crossorigin' ) );
+				$this->assertSame( 'font', $link->getAttribute( 'as' ) );
+				$this->assertSame( 'font/woff2', $link->getAttribute( 'type' ) );
+				$this->assertTrue( $link->hasAttribute( 'crossorigin' ) );
 			}
-
-			$this->assertGreaterThan( 0, $links );
 		} finally {
 			remove_filter( 'omgf_filter_preloaded_fonts', [ $this, 'addPreloads' ] );
 			remove_filter( 'omgf_filter_optimized_fonts', [ $this, 'addOptimizedFonts' ] );
