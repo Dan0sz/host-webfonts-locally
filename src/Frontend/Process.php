@@ -298,11 +298,13 @@ class Process {
 		);
 
 		/**
-		 * Insert the message after the opening body tag. Scripts, styles and comments are skipped, so e.g. a
-		 * commented out body tag in the head, or "<!--" in a script, doesn't affect the match.
+		 * Insert the message after the opening body tag. Scripts, styles, comments and other tags (including their
+		 * quoted attribute values) are skipped as a whole, so e.g. a commented out body tag in the head, "<!--" in a
+		 * script or "<script>" in an attribute value doesn't affect the match.
 		 */
+		$attributes        = '(?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+';
 		$html_with_message = preg_replace_callback(
-			'/<(script|style)\b.*?<\/\1\s*>(*SKIP)(*FAIL)|<!--.*?-->(*SKIP)(*FAIL)|<body\b[^>]*>/is',
+			"/<(script|style)\\b$attributes>.*?<\\/\\1\\s*>(*SKIP)(*FAIL)|<!--.*?-->(*SKIP)(*FAIL)|<(?!body\\b)[a-z]$attributes>(*SKIP)(*FAIL)|<body\\b$attributes>/is",
 			function ( $body ) use ( $message_div, $message ) {
 				return $body[0] . sprintf( $message_div, $message );
 			},
