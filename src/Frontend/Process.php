@@ -298,11 +298,11 @@ class Process {
 		);
 
 		/**
-		 * Insert the message after the opening body tag. Comments are skipped, so e.g. a commented out body tag in
-		 * the head doesn't match.
+		 * Insert the message after the opening body tag. Scripts, styles and comments are skipped, so e.g. a
+		 * commented out body tag in the head, or "<!--" in a script, doesn't affect the match.
 		 */
 		$html_with_message = preg_replace_callback(
-			'/<!--.*?-->(*SKIP)(*FAIL)|<body\b[^>]*>/is',
+			'/<(script|style)\b.*?<\/\1\s*>(*SKIP)(*FAIL)|<!--.*?-->(*SKIP)(*FAIL)|<body\b[^>]*>/is',
 			function ( $body ) use ( $message_div, $message ) {
 				return $body[0] . sprintf( $message_div, $message );
 			},

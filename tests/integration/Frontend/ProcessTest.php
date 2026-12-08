@@ -214,6 +214,11 @@ class ProcessTest extends TestCase {
 			$this->assertStringStartsWith( '<head><!-- <body> --></head><body><div class="omgf-optimize-success-message"', $html );
 			$this->assertStringEndsWith( '</div><script>var a = "<body>";</script></body>', $html );
 			$this->assertSame( 1, substr_count( $html, 'omgf-optimize-success-message' ) );
+
+			// Comment-like text in a script doesn't hide the body tag.
+			$html = $class->add_success_message( '<head><script>var a = "<!--";</script></head><body><!-- --></body>' );
+
+			$this->assertStringContainsString( '</head><body><div class="omgf-optimize-success-message"', $html );
 		} finally {
 			unset( $_GET['omgf_optimize'] );
 			remove_filter( 'user_has_cap', [ $this, 'addManageOptionsCap' ] );
