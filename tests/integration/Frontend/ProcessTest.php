@@ -198,6 +198,37 @@ class ProcessTest extends TestCase {
 			$html = $class->add_success_message( '<head></head><body></body>' );
 
 			$this->assertStringContainsString( 'omgf-optimize-success-message', $html );
+
+			// A body tag with its attributes spread over multiple lines.
+			$html = $class->add_success_message( "<head></head><body class=\"home\"\n\tdata-elementor-device-mode=\"desktop\"></body>" );
+
+			$this->assertMatchesRegularExpression( '~desktop"><div class="omgf-optimize-success-message"~', $html );
+
+			$html = $class->add_success_message( '<HEAD></HEAD><BODY></BODY>' );
+
+			$this->assertStringContainsString( 'omgf-optimize-success-message', $html );
+
+			// A commented out body tag is skipped, and everything after the body tag is kept.
+			$html = $class->add_success_message( '<head><!-- <body> --></head><body><script>var a = "<body>";</script></body>' );
+
+			$this->assertStringStartsWith( '<head><!-- <body> --></head><body><div class="omgf-optimize-success-message"', $html );
+			$this->assertStringEndsWith( '</div><script>var a = "<body>";</script></body>', $html );
+			$this->assertSame( 1, substr_count( $html, 'omgf-optimize-success-message' ) );
+
+			// Comment-like text in a script doesn't hide the body tag.
+			$html = $class->add_success_message( '<head><script>var a = "<!--";</script></head><body><!-- --></body>' );
+
+			$this->assertStringContainsString( '</head><body><div class="omgf-optimize-success-message"', $html );
+
+			// "<script>" in an attribute value doesn't hide the body tag.
+			$html = $class->add_success_message( '<head><meta name="description" content="Example <script> tag"></head><body class="a>b"><script>var a=1;</script></body>' );
+
+			$this->assertStringContainsString( '<body class="a>b"><div class="omgf-optimize-success-message"', $html );
+
+			// "<script>" in the title doesn't hide the body tag.
+			$html = $class->add_success_message( '<head><title>The <script> tag</title></head><body><script>var a=1;</script></body>' );
+
+			$this->assertStringContainsString( '</head><body><div class="omgf-optimize-success-message"', $html );
 		} finally {
 			unset( $_GET['omgf_optimize'] );
 			remove_filter( 'user_has_cap', [ $this, 'addManageOptionsCap' ] );

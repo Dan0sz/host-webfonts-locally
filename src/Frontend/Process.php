@@ -291,19 +291,28 @@ class Process {
 			return $html;
 		}
 
-		$parts = preg_split( '/(<body.*?>)/', $html, - 1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE );
-
-		if ( empty( $parts[0] ) || empty( $parts[1] ) || empty( $parts[2] ) ) {
-			return $html;
-		}
-
 		$message_div = '<div class="omgf-optimize-success-message" style="padding: 25px 15px 15px; background-color: #fff; border-left: 3px solid #00a32a; border-top: 1px solid #c3c4c7; border-bottom: 1px solid #c3c4c7; border-right: 1px solid #c3c4c7; margin: 5px 20px 15px; font-family: Arial, \'Helvetica Neue\', sans-serif; font-weight: bold; font-size: 13px; color: #3c434a;"><span>%s</span></div>';
 		$message     = sprintf(
 			__( 'Google Fonts optimization completed. Return to the <a href="%s">settings screen</a> to see the results.', 'host-webfonts-local' ),
 			admin_url( 'options-general.php?page=' . Settings::OMGF_ADMIN_PAGE )
 		);
 
-		return $parts[0] . $parts[1] . sprintf( $message_div, $message ) . $parts[2];
+		/**
+		 * Insert the message after the opening body tag. Scripts, styles, titles, textareas, comments and other tags
+		 * (including their quoted attribute values) are skipped as a whole, so e.g. a commented out body tag in the
+		 * head, "<!--" in a script or "<script>" in an attribute value or title doesn't affect the match.
+		 */
+		$attributes        = '(?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+';
+		$html_with_message = preg_replace_callback(
+			"/<(script|style|title|textarea)\\b$attributes>.*?<\\/\\1\\s*>(*SKIP)(*FAIL)|<!--.*?-->(*SKIP)(*FAIL)|<(?!body\\b)[a-z]$attributes>(*SKIP)(*FAIL)|<body\\b$attributes>/is",
+			function ( $body ) use ( $message_div, $message ) {
+				return $body[0] . sprintf( $message_div, $message );
+			},
+			$html,
+			1
+		);
+
+		return $html_with_message ?? $html;
 	}
 
 	/**
