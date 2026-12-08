@@ -92,6 +92,7 @@ For the FAQ, [click here](https://daan.dev/docs/omgf-pro-faq/).
 * Fixed: the admin bar status could cause a critical error.
 * Fixed: Site Health listed premium add-ons as plugins waiting to be updated.
 * Improved: an error is shown when a stylesheet can't be fetched or saved.
+* Improved: an error is shown when Save & Optimize couldn't optimize the homepage, e.g. because it was served from a cache.
 * Tested with WP 7.2.
 
 = 6.5.1 =
