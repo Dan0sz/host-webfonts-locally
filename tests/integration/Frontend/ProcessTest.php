@@ -203,6 +203,10 @@ class ProcessTest extends TestCase {
 			$html = $class->add_success_message( "<head></head><body class=\"home\"\n\tdata-elementor-device-mode=\"desktop\"></body>" );
 
 			$this->assertMatchesRegularExpression( '~desktop"><div class="omgf-optimize-success-message"~', $html );
+
+			$html = $class->add_success_message( '<HEAD></HEAD><BODY></BODY>' );
+
+			$this->assertStringContainsString( 'omgf-optimize-success-message', $html );
 		} finally {
 			unset( $_GET['omgf_optimize'] );
 			remove_filter( 'user_has_cap', [ $this, 'addManageOptionsCap' ] );

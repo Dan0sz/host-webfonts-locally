@@ -291,7 +291,7 @@ class Process {
 			return $html;
 		}
 
-		$parts = preg_split( '/(<body.*?>)/s', $html, - 1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE );
+		$parts = preg_split( '/(<body.*?>)/is', $html, - 1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE );
 
 		if ( empty( $parts[0] ) || empty( $parts[1] ) || empty( $parts[2] ) ) {
 			return $html;
