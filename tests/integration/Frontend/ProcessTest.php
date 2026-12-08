@@ -207,6 +207,13 @@ class ProcessTest extends TestCase {
 			$html = $class->add_success_message( '<HEAD></HEAD><BODY></BODY>' );
 
 			$this->assertStringContainsString( 'omgf-optimize-success-message', $html );
+
+			// A commented out body tag is skipped, and everything after the body tag is kept.
+			$html = $class->add_success_message( '<head><!-- <body> --></head><body><script>var a = "<body>";</script></body>' );
+
+			$this->assertStringStartsWith( '<head><!-- <body> --></head><body><div class="omgf-optimize-success-message"', $html );
+			$this->assertStringEndsWith( '</div><script>var a = "<body>";</script></body>', $html );
+			$this->assertSame( 1, substr_count( $html, 'omgf-optimize-success-message' ) );
 		} finally {
 			unset( $_GET['omgf_optimize'] );
 			remove_filter( 'user_has_cap', [ $this, 'addManageOptionsCap' ] );
