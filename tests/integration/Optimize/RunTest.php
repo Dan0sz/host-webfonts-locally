@@ -17,6 +17,50 @@ class RunTest extends TestCase {
 	}
 
 	/**
+	 * A homepage on which OMGF ran, i.e. with the success message added by the frontend.
+	 *
+	 * @return array
+	 */
+	public function return_optimized_homepage() {
+		return [
+			'response' => [ 'code' => 200 ],
+			'body'     => '<html><body><div class="omgf-optimize-success-message"></div></body></html>',
+		];
+	}
+
+	/**
+	 * A homepage without the success message, e.g. served from a cache, isn't reported as optimized.
+	 *
+	 * @see Run::run()
+	 * @return void
+	 */
+	public function testRunReportsHomepageThatWasntOptimized() {
+		global $wp_settings_errors;
+
+		$wp_settings_errors = [];
+		$before             = did_action( 'omgf_optimize_succeeded' );
+		$cached_homepage    = function () {
+			return [
+				'response' => [ 'code' => 200 ],
+				'body'     => '<html><body></body></html>',
+			];
+		};
+
+		add_filter( 'pre_http_request', $cached_homepage, 9 );
+
+		try {
+			new Run();
+		} finally {
+			remove_filter( 'pre_http_request', $cached_homepage, 9 );
+		}
+
+		$this->assertSame( $before, did_action( 'omgf_optimize_succeeded' ) );
+		$this->assertSame( [ 'omgf_frontend_not_optimized' ], array_column( $wp_settings_errors, 'code' ) );
+
+		$wp_settings_errors = [];
+	}
+
+	/**
 	 * @see Run::get_front_html()
 	 */
 	public function testCookiesAreAddedWhenConditionsAreMet() {
@@ -197,7 +241,13 @@ class RunTest extends TestCase {
 	public function testRun() {
 		$before = did_action( 'omgf_optimize_succeeded' );
 
-		new Run();
+		add_filter( 'pre_http_request', [ $this, 'return_optimized_homepage' ], 9 );
+
+		try {
+			new Run();
+		} finally {
+			remove_filter( 'pre_http_request', [ $this, 'return_optimized_homepage' ], 9 );
+		}
 
 		$this->assertSame( $before + 1, did_action( 'omgf_optimize_succeeded' ) );
 

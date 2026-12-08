@@ -40,6 +40,8 @@ class Run {
 
 		if ( is_wp_error( $front_html ) || wp_remote_retrieve_response_code( $front_html ) != 200 ) {
 			$this->frontend_fetch_failed( $front_html ); // @codeCoverageIgnore
+		} elseif ( ! $this->frontend_was_optimized( $front_html ) ) {
+			$this->frontend_not_optimized();
 		} else {
 			do_action( 'omgf_optimize_succeeded' );
 
@@ -87,6 +89,41 @@ class Run {
 				'timeout' => 60,
 				'cookies' => $cookies,
 			]
+		);
+	}
+
+	/**
+	 * While Save & Optimize runs, the frontend adds a success message to the page.
+	 *
+	 * @see \OMGF\Frontend\Process::add_success_message()
+	 *
+	 * @param array $response
+	 *
+	 * @return bool
+	 */
+	private function frontend_was_optimized( $response ) {
+		return str_contains( wp_remote_retrieve_body( $response ), 'omgf-optimize-success-message' );
+	}
+
+	/**
+	 * The homepage was fetched, but OMGF didn't run on it, e.g. because the page came from a cache, or because the
+	 * request wasn't recognized as coming from an administrator.
+	 *
+	 * @return void
+	 */
+	private function frontend_not_optimized() {
+		add_settings_error(
+			'general',
+			'omgf_frontend_not_optimized',
+			sprintf(
+				/* translators: %1$s is the plugin name, %2$s is a URL. */
+				__(
+					'%1$s fetched your homepage, but couldn\'t optimize it. This happens when the page is served from a cache, or when your login isn\'t passed along to the homepage, e.g. because the Site Address in Settings › General doesn\'t match the address you\'re logged in on. Try <a href="%2$s" target="_blank">running the optimization manually</a> and return here after the page has finished loading.',
+					'host-webfonts-local'
+				),
+				apply_filters( 'omgf_settings_page_title', 'OMGF' ),
+				esc_url( OMGF::no_cache_optimize_url( get_home_url() ) )
+			)
 		);
 	}
 
