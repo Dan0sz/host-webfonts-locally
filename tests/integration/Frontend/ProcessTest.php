@@ -224,6 +224,11 @@ class ProcessTest extends TestCase {
 			$html = $class->add_success_message( '<head><meta name="description" content="Example <script> tag"></head><body class="a>b"><script>var a=1;</script></body>' );
 
 			$this->assertStringContainsString( '<body class="a>b"><div class="omgf-optimize-success-message"', $html );
+
+			// "<script>" in the title doesn't hide the body tag.
+			$html = $class->add_success_message( '<head><title>The <script> tag</title></head><body><script>var a=1;</script></body>' );
+
+			$this->assertStringContainsString( '</head><body><div class="omgf-optimize-success-message"', $html );
 		} finally {
 			unset( $_GET['omgf_optimize'] );
 			remove_filter( 'user_has_cap', [ $this, 'addManageOptionsCap' ] );
