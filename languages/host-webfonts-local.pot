@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OMGF 6.4.1\n"
+"Project-Id-Version: OMGF 6.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/host-webfonts-locally\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-05T07:21:49+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:58:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: host-webfonts-local\n"
@@ -40,17 +40,17 @@ msgstr ""
 msgid "https://daan.dev"
 msgstr ""
 
-#: src/Admin.php:159
-#: src/Admin/Dashboard.php:421
+#: src/Admin.php:134
+#: src/Admin/Dashboard.php:474
 msgid "Remind me in 30 days"
 msgstr ""
 
-#: src/Admin.php:257
+#: src/Admin.php:234
 #, php-format
 msgid "OMGF's cached stylesheets don't reflect the current settings. Refresh the cache from the <a href=\"%s\">Dashboard</a>."
 msgstr ""
 
-#: src/Admin/Actions.php:156
+#: src/Admin/Actions.php:117
 #, php-format
 msgid "This update includes major changes, please <a href=\"%s\" target=\"_blank\">read this</a> before continuing."
 msgstr ""
@@ -93,209 +93,209 @@ msgstr[1] ""
 msgid "Dismiss"
 msgstr ""
 
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:193
 msgid "Test Mode is Enabled"
 msgstr ""
 
-#: src/Admin/Dashboard.php:163
+#: src/Admin/Dashboard.php:197
 #, php-format
 msgid "All optimizations made by %s are <strong>only visible to you</strong> and users who append <code>?omgf=1</code> to the URL. Disable Test Mode (at the bottom of this page) to make optimizations visible for everyone."
 msgstr ""
 
-#: src/Admin/Dashboard.php:206
+#: src/Admin/Dashboard.php:228
 #, php-format
 msgid "%1$s wasn't able to process all Google Fonts on your site. %2$s"
 msgstr ""
 
-#: src/Admin/Dashboard.php:221
+#: src/Admin/Dashboard.php:243
 msgid "OMGF's integrated Google Fonts Checker (introduced in v6) found Google Fonts implementations (added by your theme or a plugin) that cannot be automatically processed."
 msgstr ""
 
-#: src/Admin/Dashboard.php:235
+#: src/Admin/Dashboard.php:257
 #, php-format
 msgid "You can read <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">this guide</a> and attempt to fix it manually or, <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">upgrade to OMGF Pro</a> to fix it automatically."
 msgstr ""
 
-#: src/Admin/Dashboard.php:249
+#: src/Admin/Dashboard.php:271
 #, php-format
 msgid "Some (or all) of the entries listed here might coincide with the list of potential issues listed below in the yellow box. Fix them first and visit the links below, to refresh these results. In some cases, an <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">upgrade to OMGF Pro</a> might be required."
 msgstr ""
 
-#: src/Admin/Dashboard.php:260
+#: src/Admin/Dashboard.php:282
 msgid "was found on:"
 msgstr ""
 
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:300
 msgid "This list is limited to 5 pages, because most entries will most likely be duplicates."
 msgstr ""
 
-#: src/Admin/Dashboard.php:285
+#: src/Admin/Dashboard.php:316
 msgid "Let's get started!"
 msgstr ""
 
-#: src/Admin/Dashboard.php:289
+#: src/Admin/Dashboard.php:320
 #, php-format
 msgid "Hit the <strong>Save & Optimize</strong> at the bottom of this page to run a Google Fonts optimization on your homepage. After doing so, %s will silently run in the background and report back to you on this Dashboard if it encounters Google Fonts it can't detect and optimize automatically."
 msgstr ""
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:331
 msgid "Google Fonts optimization seems to be failing."
 msgstr ""
 
-#: src/Admin/Dashboard.php:304
+#: src/Admin/Dashboard.php:335
 #, php-format
 msgid "%s isn't detecting any Google Fonts on your homepage. This could be for <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">several reasons</a>. <a href=\"%s\" class=\"omgf-google-fonts-checker-result\">Click here</a> to run a deeper investigation."
 msgstr ""
 
-#: src/Admin/Dashboard.php:317
+#: src/Admin/Dashboard.php:348
 msgid "All Google Fonts on your site are stored on your server."
 msgstr ""
 
-#: src/Admin/Dashboard.php:323
+#: src/Admin/Dashboard.php:354
 #, php-format
 msgid "Cool! %s has detected all Google Fonts on your Site and is hosting them locally."
 msgstr ""
 
-#: src/Admin/Dashboard.php:334
+#: src/Admin/Dashboard.php:387
 msgid "Your fonts are slowing down this site."
 msgstr ""
 
-#: src/Admin/Dashboard.php:339
+#: src/Admin/Dashboard.php:392
 msgid "OMGF's Font Performance Checker detected issues affecting your load times."
 msgstr ""
 
-#: src/Admin/Dashboard.php:349
+#: src/Admin/Dashboard.php:402
 #, php-format
 msgid "You can <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">manually adjust global font settings</a> in OMGF, or <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">Upgrade to OMGF Pro</a> and let Smart Optimize automatically optimize fonts per page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:363
+#: src/Admin/Dashboard.php:416
 #, php-format
 msgid "Since you're using <strong>%s</strong>, Smart Optimize (Pro) loads only the right font subsets per language—instead of the currently configured %s subsets on every page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:374
+#: src/Admin/Dashboard.php:427
 #, php-format
 msgid "<a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">This page</a> is loading <strong>%2$s font face it doesn't need</strong>—and chances are, other pages are too. OMGF Pro's Smart Optimize removes them automatically, on every page."
 msgid_plural "<a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">This page</a> is loading <strong>%2$s font faces it doesn't need</strong>—and chances are, other pages are too. OMGF Pro's Smart Optimize removes them automatically, on every page."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Dashboard.php:390
+#: src/Admin/Dashboard.php:443
 #, php-format
 msgid "Your fonts are <strong>slowing down your LCP by ~%sms</strong> on <a href=\"%s\" target=\"_blank\">this page</a>—and chances are, other pages are affected too. OMGF Pro's Smart Optimize removes them automatically, on every page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:402
-#: src/API/AdminbarMenu.php:285
-#: src/API/AdminbarMenu.php:293
-#: src/API/AdminbarMenu.php:303
+#: src/Admin/Dashboard.php:455
+#: src/API/AdminbarMenu.php:251
+#: src/API/AdminbarMenu.php:259
+#: src/API/AdminbarMenu.php:269
 #: src/Frontend/Actions.php:154
 msgid "Low"
 msgstr ""
 
-#: src/Admin/Dashboard.php:406
+#: src/Admin/Dashboard.php:459
 #, php-format
 msgid "Your fonts are causing layout shifts with a %2$s impact (<strong>CLS score: %1$s</strong>) on <a href=\"%3$s\" target=\"_blank\" rel=\"noopener noreferrer\">this page</a>—and chances are, other pages are affected too. OMGF Pro's Magic Fallbacks fixes this automatically, on every page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:460
 #, php-format
 msgid "Your fonts are causing layout shifts with a %2$s impact (<strong>CLS score: %1$s</strong>) on <a href=\"%3$s\" target=\"_blank\" rel=\"noopener noreferrer\">this page</a>—and chances are, other pages are affected too."
 msgstr ""
 
-#: src/Admin/Dashboard.php:430
+#: src/Admin/Dashboard.php:499
 #, php-format
 msgid "%s potential issue found in your configuration."
 msgid_plural "%s potential issues found in your configuration."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Dashboard.php:446
+#: src/Admin/Dashboard.php:515
+msgid "Mark as fixed"
+msgstr ""
+
+#: src/Admin/Dashboard.php:521
+msgid "After making the proposed changes where needed, click <strong>Mark as fixed</strong> to remove the notice. It won't disappear by itself."
+msgstr ""
+
+#: src/Admin/Dashboard.php:542
 #, php-format
 msgid "It seems like Multisite is enabled. OMGF doesn't natively support Multisite. If you're getting CORS related errors on any of your network's sites, consider <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">upgrading to OMGF Pro</a>."
 msgstr ""
 
-#: src/Admin/Dashboard.php:457
+#: src/Admin/Dashboard.php:552
 #, php-format
 msgid "Your WordPress configuration isn't setup to use SSL (https://). If your frontend is showing System Fonts after optimization, this might be due to Mixed-Content and/or CORS warnings. Follow <a href=\"%s\" rel=\"noopener noreferrer\" target=\"_blank\">these steps</a> to fix it."
 msgstr ""
 
-#: src/Admin/Dashboard.php:476
+#: src/Admin/Dashboard.php:565
 #, php-format
 msgid "Your theme (%1$s) requires additional configuration to be compatible with %2$s, check the list of <a href=\"%3$s\" rel=\"noopener noreferrer\" target=\"_blank\">known issues</a> to fix it."
 msgstr ""
 
-#: src/Admin/Dashboard.php:497
+#: src/Admin/Dashboard.php:577
 #, php-format
 msgid "The plugin, <strong>%1$s</strong>, is incompatible with %2$s and needs to be disabled for %2$s to function properly. View the list of <a href=\"%3$s\" rel=\"noopener noreferrer\" target=\"_blank\">known issues</a> for more information."
 msgstr ""
 
-#: src/Admin/Dashboard.php:519
+#: src/Admin/Dashboard.php:589
 #, php-format
 msgid "The plugin, <strong>%1$s</strong>, requires additional configuration to be compatible with %2$s. Check the <a href=\"%3$s\" rel=\"noopener noreferrer\" target=\"_blank\">list of known issues</a> to fix it."
 msgstr ""
 
-#: src/Admin/Dashboard.php:534
+#: src/Admin/Dashboard.php:601
 #, php-format
 msgid "%1$s is loading an embedded iframe on your site. %2$s can't process Google Fonts inside iframes. <a href=\"%3$s\" rel=\"noopener noreferrer\" target=\"_blank\">Click here</a> to find out why and what you can do about it."
 msgstr ""
 
-#: src/Admin/Dashboard.php:550
-msgid "Mark as fixed"
-msgstr ""
-
-#: src/Admin/Dashboard.php:560
-msgid "After making the proposed changes where needed, click <strong>Mark as fixed</strong> to remove the notice. It won't disappear by itself."
-msgstr ""
-
-#: src/Admin/Dashboard.php:733
+#: src/Admin/Dashboard.php:774
 msgid "Cache Status"
 msgstr ""
 
-#: src/Admin/Dashboard.php:750
+#: src/Admin/Dashboard.php:791
 #, php-format
 msgid "stored in %s"
 msgstr ""
 
-#: src/Admin/Dashboard.php:760
+#: src/Admin/Dashboard.php:801
 #, php-format
 msgid "Manage %s"
 msgstr ""
 
-#: src/Admin/Dashboard.php:762
+#: src/Admin/Dashboard.php:803
 msgid "Configure"
 msgstr ""
 
-#: src/Admin/Dashboard.php:762
+#: src/Admin/Dashboard.php:803
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Dashboard.php:767
+#: src/Admin/Dashboard.php:808
 msgid "The stylesheets in the cache do not reflect the current settings. Either <a href=\"#\" id=\"omgf-cache-refresh\">refresh</a> the cache (and maintain settings) or <a href=\"#\" id=\"omgf-cache-flush\">flush</a> it and start over."
 msgstr ""
 
-#: src/Admin/Dashboard.php:776
+#: src/Admin/Dashboard.php:817
 msgid "No stylesheets in cache."
 msgstr ""
 
-#: src/Admin/Dashboard.php:784
+#: src/Admin/Dashboard.php:825
 msgid "Status Legend"
 msgstr ""
 
-#: src/Admin/Dashboard.php:787
+#: src/Admin/Dashboard.php:828
 msgid "<span class=\"omgf-cache-legend-item-title\">Found</span> Stylesheet exists on your file system."
 msgstr ""
 
-#: src/Admin/Dashboard.php:793
+#: src/Admin/Dashboard.php:834
 msgid "<span class=\"omgf-cache-legend-item-title\">Unloaded</span> Stylesheet exists but is not loaded in the frontend."
 msgstr ""
 
-#: src/Admin/Dashboard.php:799
+#: src/Admin/Dashboard.php:840
 msgid "<span class=\"omgf-cache-legend-item-title\">Stale</span> Settings were changed and the stylesheet's content does not reflect those changes."
 msgstr ""
 
-#: src/Admin/Dashboard.php:805
+#: src/Admin/Dashboard.php:846
 msgid "<span class='omgf-cache-legend-item-title'>Pending / Not Found</span> Any changes you made to this stylesheet will be processed the next time the page it was found on is requested. If you didn't make any changes, it's probably orphaned and it's safe to remove it."
 msgstr ""
 
@@ -719,52 +719,61 @@ msgstr ""
 msgid "None (default)"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:418
+#: src/Admin/Settings/Optimize.php:345
+msgctxt "Short for variable font"
+msgid "v"
+msgstr ""
+
+#: src/Admin/Settings/Optimize.php:345
+msgid "These weights and styles share their font files."
+msgstr ""
+
+#: src/Admin/Settings/Optimize.php:481
 #, php-format
 msgid "After clicking <strong>Save & Optimize</strong>, this section will be populated with any Google Fonts (along with requested styles and available options) requested on <code>%s</code>. The list will grow organically if other Google Fonts stylesheets are discovered throughout your site."
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:424
+#: src/Admin/Settings/Optimize.php:487
 msgid "Why aren't my Google Fonts showing up on this list?"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:439
+#: src/Admin/Settings/Optimize.php:502
 msgid "Apply Font-Display Option Globally (Pro)"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:442
+#: src/Admin/Settings/Optimize.php:505
 msgid "Apply the above <code>font-display</code> attribute value to all <code>@font-face</code> statements found on your site to <strong>ensure text remains visible during webfont load</strong>."
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:452
+#: src/Admin/Settings/Optimize.php:515
 msgid "Magic Fallbacks (Pro)"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:455
+#: src/Admin/Settings/Optimize.php:518
 msgid "Magic Fallbacks generates mathematically tuned system font fallbacks that match your Google Fonts' exact proportions and <strong>eliminates Cumulative Layout Shift (CLS)</strong> while fonts load."
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:470
+#: src/Admin/Settings/Optimize.php:533
 msgid "Smart Optimize (Pro)"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:473
+#: src/Admin/Settings/Optimize.php:536
 msgid "Smart Optimize automatically detects which fonts, subsets and weights are actually used on each page and preloads the ones that matter and removes the ones that don't, to <strong>reduce unused CSS</strong> and <strong>eliminate render-blocking resources</strong>."
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:486
+#: src/Admin/Settings/Optimize.php:549
 msgid "Test Mode"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:489
+#: src/Admin/Settings/Optimize.php:552
 msgid "With this setting enabled, OMGF's optimizations will only be visible to logged in administrators or when <code>?omgf=1</code> is added to an URL in the frontend."
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:504
+#: src/Admin/Settings/Optimize.php:567
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Settings/Optimize.php:508
+#: src/Admin/Settings/Optimize.php:571
 msgid "OMGF (Optimize My Google Fonts) automatically replaces Google Fonts stylesheets (e.g. https://fonts.googleapis.com/css?family=Open+Sans) with locally hosted copies. To remove/unload Google Fonts entirely or by style/weight, go to <a href=\"#omgf-manage-optimized-fonts\">Optimize Local Fonts</a>."
 msgstr ""
 
@@ -890,7 +899,7 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: src/Frontend/Process.php:306
+#: src/Frontend/Process.php:296
 #, php-format
 msgid "Google Fonts optimization completed. Return to the <a href=\"%s\">settings screen</a> to see the results."
 msgstr ""
@@ -904,91 +913,119 @@ msgstr ""
 msgid "Subelement %s is array/object"
 msgstr ""
 
-#: src/Optimize.php:105
+#: src/Optimize.php:112
 #, php-format
 msgid "OMGF couldn't find required stylesheet handle parameter while attempting to talk to API. Values sent were <code>%1$s</code> and <code>%2$s</code>."
 msgstr ""
 
-#: src/Optimize.php:180
+#: src/Optimize.php:188
 msgid "Processing downloads for"
 msgstr ""
 
-#: src/Optimize.php:232
+#: src/Optimize.php:254
 msgid "Finished downloading for"
 msgstr ""
 
-#: src/Optimize.php:246
+#: src/Optimize.php:268
 msgid "Failed to write stylesheet:"
 msgstr ""
 
-#: src/Optimize.php:292
+#: src/Optimize.php:272
+msgid "OMGF couldn't save one or more stylesheets. Make sure the uploads directory is writable."
+msgstr ""
+
+#: src/Optimize.php:320
 msgid "Fetching stylesheet from: "
 msgstr ""
 
-#: src/Optimize.php:387
+#. translators: the reason a stylesheet couldn't be fetched, shown after "<url>: "
+#: src/Optimize.php:334
+msgid "the file isn't readable"
+msgstr ""
+
+#. translators: the reason a stylesheet couldn't be fetched, shown after "<url>: "
+#: src/Optimize.php:396
+msgid "the response isn't a stylesheet"
+msgstr ""
+
+#. translators: %d: number of stylesheets
+#: src/Optimize.php:436
+#, php-format
+msgid "OMGF couldn't fetch %d stylesheet:"
+msgid_plural "OMGF couldn't fetch %d stylesheets:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Optimize.php:485
 #, php-format
 msgid "The response for %1$s was ignored, because it isn't a stylesheet: %2$s."
 msgstr ""
 
-#: src/Optimize.php:405
+#: src/Optimize.php:503
 msgid "Stylesheet fetched. Parsing for font-families..."
 msgstr ""
 
-#: src/Optimize.php:429
+#: src/Optimize.php:519
 msgid "Skipped invalid font-families"
 msgstr ""
 
-#: src/Optimize.php:440
+#: src/Optimize.php:530
 msgid "Font-families found"
 msgstr ""
 
-#: src/Optimize.php:464
+#: src/Optimize.php:554
 msgid "Stylesheet successfully converted to object."
 msgstr ""
 
-#: src/Optimize.php:478
+#: src/Optimize.php:568
 msgid "Parsing variants."
 msgstr ""
 
-#: src/Optimize.php:494
+#: src/Optimize.php:577
 #, php-format
 msgid "Found %s @font-face statements."
 msgstr ""
 
-#: src/Optimize.php:564
+#: src/Optimize.php:642
 msgid "Same file used for multiple @font-face statements. This is a variable font: "
 msgstr ""
 
-#: src/Optimize.php:572
+#: src/Optimize.php:650
 msgid "Generated @font-face objects"
 msgstr ""
 
-#: src/Optimize.php:574
+#: src/Optimize.php:652
 msgid "All @font-face statements processed."
 msgstr ""
 
-#: src/Optimize.php:584
+#: src/Optimize.php:678
 msgid "Parsing subsets."
 msgstr ""
 
-#: src/Optimize.php:594
+#: src/Optimize.php:688
 msgid "Subset @font-face statements"
 msgstr ""
 
-#: src/Optimize.php:692
+#: src/Optimize.php:784
 msgid "Rewriting URLs for each font variant..."
 msgstr ""
 
-#: src/Optimize/Run.php:106
+#. translators: %1$s is the plugin name, %2$s is a URL.
+#: src/Optimize/Run.php:120
+#, php-format
+msgid "%1$s fetched your homepage, but couldn't optimize it. This happens when the page is served from a cache, or when your login isn't passed along to the homepage, e.g. because the Site Address in Settings › General doesn't match the address you're logged in on. Try <a href=\"%2$s\" target=\"_blank\">running the optimization manually</a> and return here after the page has finished loading."
+msgstr ""
+
+#: src/Optimize/Run.php:143
 #, php-format
 msgid "%s encountered an error while fetching this site's frontend HTML"
 msgstr ""
 
-#: src/Optimize/Run.php:115
+#: src/Optimize/Run.php:152
 #, php-format
 msgid "It looks like OMGF isn't allowed to fetch your frontend. Try <a class=\"omgf-optimize-forbidden\" href=\"%s\" target=\"_blank\">running the optimization manually</a> (you might have to allow pop-ups) and return here after the page has finished loading."
 msgstr ""
 
-#: src/Optimize/Run.php:175
+#: src/Optimize/Run.php:212
 msgid "Optimization completed successfully."
 msgstr ""
