@@ -89,7 +89,10 @@ class Ajax {
 			wp_die( __( "Hmmm, you're not supposed to be here.", 'host-webfonts-local' ) ); // @codeCoverageIgnore
 		}
 
-		StylesheetCache::refresh();
+		// The page reloads after the refresh, which shows the notice.
+		if ( ! StylesheetCache::refresh() ) {
+			Notice::set_notice( StylesheetCache::get_refresh_failed_message(), 'omgf-cache-error', 'error' );
+		}
 	}
 
 	/**

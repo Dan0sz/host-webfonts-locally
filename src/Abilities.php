@@ -350,14 +350,7 @@ class Abilities {
 	 */
 	public function refresh_cache() {
 		if ( ! StylesheetCache::refresh() ) {
-			return new \WP_Error(
-				'omgf_refresh_cache_failed',
-				sprintf(
-					/* translators: %s is a directory, e.g. wp-content/uploads/omgf */
-					__( 'Not all cached files could be deleted. Check the file permissions of %s.', 'host-webfonts-local' ),
-					str_replace( ABSPATH, '', OMGF_UPLOAD_DIR )
-				)
-			);
+			return new \WP_Error( 'omgf_refresh_cache_failed', StylesheetCache::get_refresh_failed_message() );
 		}
 
 		return [ 'refreshed' => true ];

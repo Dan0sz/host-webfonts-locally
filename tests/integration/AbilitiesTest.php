@@ -221,15 +221,22 @@ class AbilitiesTest extends TestCase {
 		};
 
 		wp_mkdir_p( $kept );
-		add_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+		// The default priority, like Additional Fonts uses.
+		add_filter( 'omgf_clean_up_instructions', $exclude );
 
 		try {
 			$this->assertSame( [ 'refreshed' => true ], wp_get_ability( 'omgf/refresh-cache' )->execute() );
 			$this->assertDirectoryExists( $kept );
 
+			// The refresh's instructions don't stick around for later flushes.
+			$instructions = [ 'init' => 'test', 'exclude' => [], 'queue' => [ 'test' ] ];
+
+			remove_filter( 'omgf_clean_up_instructions', $exclude );
+			$this->assertSame( $instructions, apply_filters( 'omgf_clean_up_instructions', $instructions ) );
+
 			// Recreating an entry after the clean up simulates an entry which couldn't be deleted.
 			add_action( 'omgf_after_clean_up', $no_flush );
-			remove_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+			remove_filter( 'omgf_clean_up_instructions', $exclude );
 
 			$result = wp_get_ability( 'omgf/refresh-cache' )->execute();
 
@@ -237,7 +244,7 @@ class AbilitiesTest extends TestCase {
 			$this->assertSame( 'omgf_refresh_cache_failed', $result->get_error_code() );
 			$this->assertNotEmpty( OMGF::get_option( Settings::OMGF_FLAG_CACHE_IS_STALE ) );
 		} finally {
-			remove_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+			remove_filter( 'omgf_clean_up_instructions', $exclude );
 			remove_action( 'omgf_after_clean_up', $no_flush );
 			OMGF::delete( OMGF_UPLOAD_DIR . '/omgf-abilities-test' );
 			OMGF::delete( OMGF_UPLOAD_DIR . '/omgf-abilities-kept' );

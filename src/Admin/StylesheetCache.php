@@ -66,33 +66,28 @@ class StylesheetCache {
 	 * @throws \ReflectionException
 	 */
 	public static function refresh() {
-		add_filter(
-			'omgf_clean_up_instructions',
-			function () {
-				return [
-					'init'    => Settings::OMGF_ADMIN_PAGE,
-					'exclude' => [],
-					'queue'   => [
-						Settings::OMGF_FLAG_CACHE_IS_STALE,
-					],
-				];
-			}
-		);
-
 		$exclude = [];
 
-		// Add-ons, e.g. Additional Fonts, exclude entries from being deleted.
-		$get_exclude = function ( $instructions ) use ( &$exclude ) {
+		// Keeps the settings: only the stale cache flag is deleted. Add-ons, e.g. Additional Fonts, can exclude entries from being deleted.
+		$set_instructions = function ( $instructions ) use ( &$exclude ) {
 			$exclude = (array) ( $instructions['exclude'] ?? [] );
 
-			return $instructions;
+			return [
+				'init'    => Settings::OMGF_ADMIN_PAGE,
+				'exclude' => $exclude,
+				'queue'   => [
+					Settings::OMGF_FLAG_CACHE_IS_STALE,
+				],
+			];
 		};
 
-		add_filter( 'omgf_clean_up_instructions', $get_exclude, PHP_INT_MAX );
+		add_filter( 'omgf_clean_up_instructions', $set_instructions, PHP_INT_MAX );
 
-		( new Cache() )->flush( Settings::OMGF_ADMIN_PAGE );
-
-		remove_filter( 'omgf_clean_up_instructions', $get_exclude, PHP_INT_MAX );
+		try {
+			( new Cache() )->flush( Settings::OMGF_ADMIN_PAGE );
+		} finally {
+			remove_filter( 'omgf_clean_up_instructions', $set_instructions, PHP_INT_MAX );
+		}
 
 		$remaining = array_diff( array_filter( (array) glob( OMGF_UPLOAD_DIR . '/*' ) ), $exclude );
 
@@ -105,5 +100,16 @@ class StylesheetCache {
 		delete_option( Settings::OMGF_FLAG_CACHE_IS_STALE );
 
 		return true;
+	}
+
+	/**
+	 * @return string
+	 */
+	public static function get_refresh_failed_message() {
+		return sprintf(
+			/* translators: %s is a directory, e.g. wp-content/uploads/omgf */
+			__( 'Not all cached files could be deleted. Check the file permissions of %s.', 'host-webfonts-local' ),
+			str_replace( ABSPATH, '', OMGF_UPLOAD_DIR )
+		);
 	}
 }
