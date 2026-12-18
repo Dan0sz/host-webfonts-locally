@@ -202,4 +202,46 @@ class AbilitiesTest extends TestCase {
 			OMGF::delete_option( Settings::OMGF_FLAG_CACHE_IS_STALE );
 		}
 	}
+
+	/**
+	 * Entries add-ons exclude are kept and don't count as failed deletions. Entries which couldn't be deleted keep the
+	 * cache marked as stale and return an error.
+	 */
+	public function testRefreshCacheFailed() {
+		wp_set_current_user( $this->admin_id );
+
+		$kept     = OMGF_UPLOAD_DIR . '/omgf-abilities-kept';
+		$exclude  = function ( $instructions ) use ( $kept ) {
+			$instructions['exclude'][] = $kept;
+
+			return $instructions;
+		};
+		$no_flush = function () {
+			wp_mkdir_p( OMGF_UPLOAD_DIR . '/omgf-abilities-test' );
+		};
+
+		wp_mkdir_p( $kept );
+		add_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+
+		try {
+			$this->assertSame( [ 'refreshed' => true ], wp_get_ability( 'omgf/refresh-cache' )->execute() );
+			$this->assertDirectoryExists( $kept );
+
+			// Recreating an entry after the clean up simulates an entry which couldn't be deleted.
+			add_action( 'omgf_after_clean_up', $no_flush );
+			remove_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+
+			$result = wp_get_ability( 'omgf/refresh-cache' )->execute();
+
+			$this->assertInstanceOf( \WP_Error::class, $result );
+			$this->assertSame( 'omgf_refresh_cache_failed', $result->get_error_code() );
+			$this->assertNotEmpty( OMGF::get_option( Settings::OMGF_FLAG_CACHE_IS_STALE ) );
+		} finally {
+			remove_filter( 'omgf_clean_up_instructions', $exclude, 20 );
+			remove_action( 'omgf_after_clean_up', $no_flush );
+			OMGF::delete( OMGF_UPLOAD_DIR . '/omgf-abilities-test' );
+			OMGF::delete( OMGF_UPLOAD_DIR . '/omgf-abilities-kept' );
+			OMGF::delete_option( Settings::OMGF_FLAG_CACHE_IS_STALE );
+		}
+	}
 }

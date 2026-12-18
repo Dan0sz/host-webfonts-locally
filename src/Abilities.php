@@ -345,11 +345,20 @@ class Abilities {
 	}
 
 	/**
-	 * @return array
+	 * @return array|\WP_Error
 	 * @throws \ReflectionException
 	 */
 	public function refresh_cache() {
-		StylesheetCache::refresh();
+		if ( ! StylesheetCache::refresh() ) {
+			return new \WP_Error(
+				'omgf_refresh_cache_failed',
+				sprintf(
+					/* translators: %s is a directory, e.g. wp-content/uploads/omgf */
+					__( 'Not all cached files could be deleted. Check the file permissions of %s.', 'host-webfonts-local' ),
+					str_replace( ABSPATH, '', OMGF_UPLOAD_DIR )
+				)
+			);
+		}
 
 		return [ 'refreshed' => true ];
 	}
