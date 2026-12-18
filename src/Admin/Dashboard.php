@@ -529,14 +529,18 @@ class Dashboard {
 	}
 
 	/**
-	 * @param string $warning_id
-	 * @param array  $plugins    @see self::get_active_plugins()
+	 * @param string     $warning_id
+	 * @param array|null $plugins    @see self::get_active_plugins(), which is used when it's null.
 	 *
 	 * @return string
 	 *
 	 * @codeCoverageIgnore
 	 */
-	private static function get_warning_message( $warning_id, $plugins ) {
+	public static function get_warning_message( $warning_id, $plugins = null ) {
+		if ( $plugins === null ) {
+			$plugins = self::get_active_plugins();
+		}
+
 		if ( $warning_id === 'is_multisite' ) {
 			return sprintf(
 				__(
@@ -617,6 +621,10 @@ class Dashboard {
 	 * @codeCoverageIgnore
 	 */
 	private static function get_active_plugins() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
 		$plugins        = [];
 		$active_plugins = array_intersect_key(
 			get_plugins(),
@@ -767,29 +775,23 @@ class Dashboard {
 	 * @codeCoverageIgnore because it's all frontend output.
 	 */
 	public static function render_status() {
-		$stylesheets          = OMGF::admin_optimized_fonts();
-		$unloaded_stylesheets = OMGF::unloaded_stylesheets();
+		$stylesheets = StylesheetCache::get_stylesheets( OMGF_CACHE_IS_STALE );
 		?>
 		<tr>
 			<th class="omgf-align-row-header" scope="row"><?php echo __( 'Cache Status', 'host-webfonts-local' ); ?></th>
 			<td class="task-manager-row">
 				<?php if ( ! empty( $stylesheets ) ) : ?>
 					<ul>
-						<?php foreach ( $stylesheets as $handle => $contents ) : ?>
+						<?php foreach ( $stylesheets as $handle => $stylesheet ) : ?>
 							<?php
-							$cache_key = OMGF::get_cache_key( $handle );
-
-							if ( ! $cache_key ) {
-								$cache_key = $handle;
-							}
-
-							$downloaded = file_exists( OMGF_UPLOAD_DIR . "/$cache_key/$cache_key.css" );
-							$unloaded   = in_array( $handle, $unloaded_stylesheets );
+							$cache_key  = $stylesheet['cache_key'];
+							$downloaded = $stylesheet['downloaded'];
+							$unloaded   = $stylesheet['unloaded'];
 							?>
-							<li class="<?php echo OMGF_CACHE_IS_STALE ? 'stale' : ( $unloaded ? 'unloaded' : ( $downloaded ? 'found' : 'not-found' ) ); ?>">
+							<li class="<?php echo esc_attr( $stylesheet['status'] ); ?>">
 								<strong><?php echo $handle; ?></strong> <em>(<?php echo sprintf(
 										__( 'stored in %s', 'host-webfonts-local' ),
-										str_replace( ABSPATH, '', OMGF_UPLOAD_DIR . "/$cache_key" )
+										$stylesheet['path']
 									); ?>)</em>
 								<?php
 								if ( ! $unloaded ) :

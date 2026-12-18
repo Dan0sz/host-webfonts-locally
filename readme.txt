@@ -86,6 +86,11 @@ For the FAQ, [click here](https://daan.dev/docs/omgf-pro-faq/).
 
 == Changelog ==
 
+= 6.6.0 =
+* Added: AI tools connected to WordPress (e.g. through the MCP Adapter) can read OMGF's status and settings and refresh its cache. Off by default.
+* Fixed: refreshing the cache also deleted Additional Fonts' files.
+* Improved: an error is shown when refreshing the cache couldn't delete all files.
+
 = 6.5.2 =
 * Fixed: Don't Load didn't work for some stylesheets.
 * Fixed: uninstalling OMGF left the downloaded fonts behind.
