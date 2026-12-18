@@ -89,22 +89,7 @@ class Ajax {
 			wp_die( __( "Hmmm, you're not supposed to be here.", 'host-webfonts-local' ) ); // @codeCoverageIgnore
 		}
 
-		add_filter(
-			'omgf_clean_up_instructions',
-			function () {
-				return [
-					'init'    => Settings::OMGF_ADMIN_PAGE,
-					'exclude' => [],
-					'queue'   => [
-						Settings::OMGF_FLAG_CACHE_IS_STALE,
-					],
-				];
-			}
-		);
-
-		OMGF::flush_cache();
-
-		delete_option( Settings::OMGF_FLAG_CACHE_IS_STALE );
+		StylesheetCache::refresh();
 	}
 
 	/**

@@ -73,6 +73,11 @@ class Plugin {
 		new Compatibility();
 		new Filters();
 
+		// The Abilities API is available since WordPress 6.9.
+		if ( function_exists( 'wp_register_ability' ) ) {
+			new Abilities();
+		}
+
 		if ( ! empty( OMGF::get_option( Settings::OMGF_ADV_SETTING_UNINSTALL ) ) ) {
 			register_uninstall_hook( OMGF_PLUGIN_FILE, [ '\OMGF\Plugin', 'do_uninstall' ] ); // @codeCoverageIgnore
 		}
